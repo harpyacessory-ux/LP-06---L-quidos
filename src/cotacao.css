@@ -1,0 +1,426 @@
+/*
+ * Cotação no padrão da LP 01: painel azul com o texto, que no desktop tem o lado direito inclinado e sai
+ * pela borda esquerda, e cartão branco com o formulário. No celular ficam empilhados, com o texto antes.
+ */
+.cotacao {
+  position: relative;
+  isolation: isolate;
+  padding: 32px 0 40px;
+  background: #eef1fa;
+  color: #20294e;
+}
+
+.cotacao-wrap {
+  position: relative;
+}
+
+.cotacao-grid {
+  display: grid;
+  gap: 16px;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+.cotacao-painel {
+  position: relative;
+  padding: 32px 20px 96px;
+  color: #ffffff;
+}
+
+.cotacao-forma,
+.cotacao-arte {
+  position: absolute;
+  inset: 0;
+}
+
+.cotacao-forma {
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(
+    168deg,
+    #34449a 0%,
+    #27347a 42%,
+    #202b66 74%,
+    #273679 100%
+  );
+}
+
+.cotacao-ondas {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4.25rem;
+  overflow: visible;
+}
+
+.cotacao-texto {
+  position: relative;
+}
+
+.cotacao-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cotacao-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 20px;
+  flex: none;
+  background: #8fa0ec;
+}
+
+.cotacao h2 {
+  margin-top: 16px;
+  font-family: "Manrope Variable", sans-serif;
+  font-size: clamp(1.75rem, 6.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cotacao-traco {
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 20px;
+  border-radius: 999px;
+  background: #8fa0ec;
+}
+
+.cotacao-texto > p:not(.cotacao-eyebrow) {
+  margin-top: 20px;
+  color: #ffffffeb;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.cotacao-confianca {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.cotacao-confianca li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.cotacao-confianca .icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.5;
+}
+
+/* Cartão do formulário */
+.cotacao-card {
+  position: relative;
+  min-width: 0;
+  padding: 28px 20px;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow:
+    0 24px 50px -22px #20294e38,
+    0 4px 24px #20294e0f;
+}
+
+.cotacao-card .form-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+}
+
+.cotacao-card .field {
+  margin-bottom: 16px;
+}
+
+.cotacao-card .field label {
+  margin-bottom: 6px;
+  color: #20294e;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.cotacao-card .field label > span:not(.optional) {
+  color: #3f51a3;
+}
+
+.cotacao-card .field .optional {
+  color: #555c78;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cotacao-card .field input,
+.cotacao-card .field textarea {
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #8a91ad;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #20294e;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cotacao-card .field textarea {
+  min-height: 112px;
+}
+
+.cotacao-card .field input::placeholder,
+.cotacao-card .field textarea::placeholder {
+  color: #646b86;
+  font-size: 15px;
+}
+
+.cotacao-card .field input:focus,
+.cotacao-card .field textarea:focus {
+  outline: 2px solid #3f51a3;
+  outline-offset: 1px;
+  border-color: #3f51a3;
+}
+
+.cotacao-card .consent-label {
+  gap: 12px;
+  color: #4b5069;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.cotacao-card .consent-label input {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  accent-color: #3f51a3;
+}
+
+.cotacao-card .consent-label a {
+  color: #20294e;
+  font-weight: 700;
+}
+
+.cotacao-card .form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 20px;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #3f51a3;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cotacao-card .form-submit:hover {
+  background: #2f3d80;
+}
+
+.cotacao-card .form-submit .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.cotacao-card .form-note {
+  margin-top: 12px;
+  color: #555c78;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.cotacao-card .form-feedback {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cotacao-card .form-feedback:not(:empty) {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef0fa;
+}
+
+.cotacao-pontos {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .cotacao-grid {
+    padding-inline: 24px;
+  }
+  .cotacao-painel {
+    padding-inline: 40px;
+  }
+  .cotacao-card {
+    padding-inline: 32px;
+  }
+  .cotacao-card .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cotacao-card .form-submit {
+    width: auto;
+    padding-inline: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cotacao {
+    padding: 80px 0 84px;
+  }
+  .cotacao-grid {
+    grid-template-columns: minmax(0, 550fr) minmax(0, 810fr);
+    gap: 0;
+    padding-inline: 40px;
+  }
+  /* A forma se mede pela tela, e não pela coluna, para sair pela borda esquerda. */
+  .cotacao-painel {
+    position: static;
+    padding: 62px 0 88px;
+  }
+  .cotacao-forma {
+    inset: 0.375rem auto 0.7rem -0.25rem;
+    width: max(50% - 9.03rem, 39.04% + 0.8rem);
+    border-radius: 4rem 2.9rem 2.9rem 0 / 6rem 2.9rem 2.9rem 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 0.9rem));
+    transform: skewX(-8.3deg);
+    transform-origin: 100% 0;
+  }
+  .cotacao-arte {
+    transform: skewX(8.3deg);
+    transform-origin: 100% 0;
+  }
+  .cotacao-ondas {
+    height: 6.8rem;
+  }
+  .cotacao-texto {
+    padding-right: 40px;
+  }
+  .cotacao h2 {
+    max-width: 10.7em;
+    margin-top: 20px;
+    font-size: clamp(1.8rem, 2.95vw, 2.78rem);
+  }
+  .cotacao-texto > p:not(.cotacao-eyebrow) {
+    max-width: 19rem;
+    font-size: 14px;
+    text-wrap: balance;
+  }
+  .cotacao-confianca li {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .cotacao-confianca .icon {
+    width: 24px;
+    height: 24px;
+  }
+  .cotacao-card {
+    align-self: center;
+    padding: 34px 28px 40px;
+  }
+  .cotacao-pontos {
+    position: absolute;
+    display: block;
+    background-image: radial-gradient(
+      circle,
+      currentColor 1.9px,
+      transparent 2.5px
+    );
+    pointer-events: none;
+  }
+  .cotacao-pontos-painel {
+    top: 0.4rem;
+    right: 2.35rem;
+    width: 7.7rem;
+    height: 5.45rem;
+    color: #6f82e0;
+    background-size: 20.5px 21.7px;
+    background-position: right top;
+    mask-image: linear-gradient(to left, #000 60%, #00000059);
+  }
+  .cotacao-pontos-esq {
+    bottom: 2.1rem;
+    left: 1.75rem;
+    width: 7.2rem;
+    height: 2.6rem;
+    color: #8c9be3;
+    background-size: 19.2px 20.8px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cotacao-painel {
+    padding-left: 20px;
+  }
+  .cotacao-eyebrow {
+    gap: 22px;
+    font-size: clamp(14px, 1.24vw, 18.6px);
+  }
+  .cotacao-eyebrow::before {
+    height: 1.4rem;
+  }
+  .cotacao-traco {
+    width: 4.4rem;
+    margin-top: 1.4rem;
+  }
+  .cotacao-texto > p:not(.cotacao-eyebrow) {
+    max-width: 28em;
+    font-size: clamp(14px, 1.11vw, 16.8px);
+  }
+  .cotacao-confianca {
+    gap: 16px;
+    margin-top: 1.7rem;
+  }
+  .cotacao-confianca li {
+    gap: 1.4rem;
+    font-size: clamp(14.5px, 1.2vw, 18px);
+  }
+  .cotacao-confianca .icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  .cotacao-card {
+    padding-inline: 36px;
+  }
+  .cotacao-card .field label {
+    font-size: clamp(15px, 1.08vw, 16.3px);
+  }
+  .cotacao-card .field input {
+    min-height: 2.9rem;
+  }
+  .cotacao-card .form-submit {
+    font-size: clamp(1.05rem, 1.32vw, 1.2rem);
+  }
+  .cotacao-pontos-dir {
+    right: 0.55rem;
+    bottom: 6.2rem;
+    width: 2.5rem;
+    height: 7rem;
+    color: #8c9be3;
+    background-size: 20px 18.6px;
+  }
+}

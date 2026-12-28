@@ -19,13 +19,13 @@ main#conteudo > section {
     0 18px 40px -28px #20294e40;
 }
 /* O hero encosta no cabeçalho: só os cantos de baixo. */
-main#conteudo > section.hero {
+main#conteudo > section.topo {
   border-radius: 0 0 var(--block-radius) var(--block-radius);
   box-shadow: 0 18px 40px -30px #20294e40;
 }
 /* Faixa de autoridade e seções escuras ganham destaque extra. */
 main#conteudo > section.approach,
-main#conteudo > section.contact {
+main#conteudo > section.cotacao {
   box-shadow: 0 30px 60px -30px #141b4099;
 }
 .site-footer {
@@ -233,7 +233,6 @@ main#conteudo > section.solutions {
    ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
   /* Fundos decorativos das seções respiram devagar. */
-  .hero-ribbons,
   .challenges-art,
   .approach-art,
   .solutions-art {

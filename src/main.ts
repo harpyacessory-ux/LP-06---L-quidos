@@ -1,5 +1,6 @@
 import "./styles.css";
-import "./hero.css";
+import "./header.css";
+import "./topo.css";
 import "./challenges.css";
 import "./portraits.css";
 import "./approach.css";
@@ -9,7 +10,7 @@ import "./founder.css";
 import "./international.css";
 import "./recommendations.css";
 import "./faq.css";
-import "./contact.css";
+import "./cotacao.css";
 import "./profiltro.css";
 import "./effects.css";
 
@@ -197,45 +198,6 @@ document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
 
-const motionHero = document.querySelector<HTMLElement>(".hero-reference");
-const motionToggle = document.querySelector<HTMLButtonElement>(
-  ".hero-motion-toggle",
-);
-if (motionHero && motionToggle) {
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let pausedByVisitor = false;
-  let heroInView = true;
-  const syncMotion = () => {
-    motionHero.dataset.motionPaused = String(
-      pausedByVisitor ||
-        reducedMotion.matches ||
-        document.hidden ||
-        !heroInView,
-    );
-    motionToggle.hidden = reducedMotion.matches;
-    motionToggle.dataset.paused = String(pausedByVisitor);
-    const label = motionToggle.querySelector("span");
-    if (label)
-      label.textContent = pausedByVisitor
-        ? "Ativar animação"
-        : "Pausar animação";
-  };
-  motionToggle.addEventListener("click", () => {
-    pausedByVisitor = !pausedByVisitor;
-    syncMotion();
-  });
-  reducedMotion.addEventListener("change", syncMotion);
-  document.addEventListener("visibilitychange", syncMotion);
-  if ("IntersectionObserver" in window) {
-    const motionObserver = new IntersectionObserver(([entry]) => {
-      heroInView = entry.isIntersecting;
-      syncMotion();
-    });
-    motionObserver.observe(motionHero);
-  }
-  syncMotion();
-}
-
 const prefersReducedMotion = matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -327,7 +289,6 @@ if (!prefersReducedMotion) {
     [".quote-mark", 0.1],
     [".faq-conversation", 0.08],
     [".integrity .integrity-figure", -0.04],
-    [".hero-art", 0.05],
   ];
   const items: Array<{ el: HTMLElement; speed: number }> = [];
   parallaxTargets.forEach(([selector, speed]) =>

@@ -70,6 +70,9 @@ test("produto escolhido pré-preenche a cotação sem sobrescrever", async ({
   await field.fill("Minha mensagem deve ser preservada.");
   await page.getByRole("link", { name: "Cotar PREPOR GP" }).click();
   await expect(field).toHaveValue("Minha mensagem deve ser preservada.");
+  await field.fill("");
+  await page.getByRole("link", { name: "Testar a integridade" }).click();
+  await expect(field).toHaveValue(/PORECHECK IV/);
 });
 
 test("formulário exige consentimento e não envia dados", async ({ page }) => {
