@@ -11,6 +11,7 @@ import "./recommendations.css";
 import "./faq.css";
 import "./contact.css";
 import "./profiltro.css";
+import "./effects.css";
 
 type AnalyticsEvent = Record<string, string | number | boolean>;
 declare global {
@@ -235,10 +236,18 @@ if (motionHero && motionToggle) {
   syncMotion();
 }
 
-if (
-  "IntersectionObserver" in window &&
-  !matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
+const prefersReducedMotion = matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  // Só esconde os elementos quando o JS está ativo: sem JS, tudo fica visível.
+  document.documentElement.classList.add("fx-ready");
+  document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
+    Array.from(group.children).forEach((child, index) =>
+      (child as HTMLElement).style.setProperty("--i", String(index)),
+    );
+  });
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -248,9 +257,64 @@ if (
         }
       });
     },
-    { threshold: 0.08 },
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
   );
   document
-    .querySelectorAll("[data-reveal]")
+    .querySelectorAll("[data-reveal], [data-stagger]")
     .forEach((el) => observer.observe(el));
+
+  // Contador da faixa de confiança.
+  document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count);
+    const counter = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      counter.disconnect();
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / 1400);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    counter.observe(el);
+  });
+
+  // Brilho que acompanha o cursor nos cartões de produto.
+  document.querySelectorAll<HTMLElement>(".solution-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+      card.style.setProperty("--my", `${event.clientY - box.top}px`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+    });
+  });
 }
+
+// Barra de progresso e sombra do cabeçalho ao rolar.
+const progress = document.querySelector<HTMLElement>(".scroll-progress");
+const header = document.querySelector<HTMLElement>(".site-header");
+let scrollQueued = false;
+const onScroll = () => {
+  scrollQueued = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress?.style.setProperty(
+    "--progress",
+    String(max > 0 ? Math.min(1, scrollY / max) : 0),
+  );
+  header?.classList.toggle("is-scrolled", scrollY > 12);
+};
+addEventListener(
+  "scroll",
+  () => {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      requestAnimationFrame(onScroll);
+    }
+  },
+  { passive: true },
+);
+onScroll();
