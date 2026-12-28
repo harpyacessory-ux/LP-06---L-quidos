@@ -190,18 +190,61 @@
 }
 
 /* Aplicações: foto (provisória) em moldura arredondada. */
+/* Moldura branca com borda interna, cantos iguais e véu da marca embaixo para a legenda. */
 .international .application-visual {
-  aspect-ratio: 4 / 3;
+  position: relative;
+  display: block;
+  align-self: center;
+  aspect-ratio: 5 / 4;
+  padding: 0;
   overflow: hidden;
-  border-radius: 18px 88px 18px 18px;
-  box-shadow: 0 24px 60px #20294e26;
+  border: 10px solid #ffffff;
+  border-radius: 32px;
+  background: #e6e9f6;
+  box-shadow:
+    0 30px 60px -28px #20294e59,
+    0 0 0 1px #d5daec,
+    0 0 0 9px #ffffff73;
 }
 .international .application-visual img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 58% 45%;
 }
 .international .application-visual::after {
-  content: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    #20294e33 70%,
+    #20294ee0 100%
+  );
+  filter: none;
+  pointer-events: none;
+}
+.international .application-visual figcaption {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.international .application-visual figcaption .status-dot {
+  background: #9fb0ee;
 }
 
 /* Contato: cartão com o logo Parker. */

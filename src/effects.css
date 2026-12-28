@@ -113,10 +113,10 @@ body {
   box-shadow: 0 26px 50px -30px #20294e73;
 }
 .solutions .product-media img {
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .solutions .solution-card:hover .product-media img {
-  transform: scale(1.06);
+  scale: 1.07;
 }
 .process .data-checklist li:hover {
   transform: translateY(-4px);
@@ -133,12 +133,6 @@ body {
 }
 .solutions .spec-table tbody tr:hover {
   background: #e4e8f6;
-}
-.international .application-visual img {
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.international .application-visual:hover img {
-  transform: scale(1.04);
 }
 
 /* ---------- Brilho que segue o cursor nos cartões ---------- */
@@ -224,6 +218,7 @@ body {
   .solutions .solution-card:hover .product-media img,
   .process .data-checklist li:hover,
   .international .application-visual:hover img {
+    scale: none;
     transform: none;
   }
 }
@@ -231,4 +226,183 @@ body {
 /* Respiro no topo da seção de produtos, agora que ela tem cantos arredondados. */
 main#conteudo > section.solutions {
   padding-top: clamp(48px, 5vw, 80px);
+}
+
+/* =========================================================
+   Movimento contínuo pela página (desligado com reduced-motion)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* Fundos decorativos das seções respiram devagar. */
+  .hero-ribbons,
+  .challenges-art,
+  .approach-art,
+  .solutions-art {
+    animation: art-drift 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .approach-art {
+    animation-duration: 26s;
+  }
+  @keyframes art-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1.02);
+    }
+    to {
+      transform: translate3d(-1.6%, 1.2%, 0) scale(1.06);
+    }
+  }
+
+  /* Produtos flutuam levemente dentro da moldura. */
+  .solutions .product-media img {
+    animation: product-float 5.5s ease-in-out infinite alternate;
+  }
+  .solutions .solution-card:nth-child(2) .product-media img {
+    animation-delay: -1.4s;
+  }
+  .solutions .solution-card:nth-child(3) .product-media img {
+    animation-delay: -2.8s;
+  }
+  .solutions .solution-card:nth-child(4) .product-media img {
+    animation-delay: -4.2s;
+  }
+  @keyframes product-float {
+    from {
+      translate: 0 5px;
+    }
+    to {
+      translate: 0 -7px;
+    }
+  }
+
+  /* PORECHECK IV flutua na seção de integridade. */
+  .integrity .integrity-figure .portrait-photo {
+    animation: product-float 6.5s ease-in-out infinite alternate;
+  }
+
+  /* Foto de aplicação: aproximação lenta (Ken Burns). */
+  .international .application-visual img {
+    animation: ken-burns 18s ease-in-out infinite alternate;
+  }
+  @keyframes ken-burns {
+    from {
+      scale: 1.02;
+      translate: 0 0;
+    }
+    to {
+      scale: 1.12;
+      translate: -2% -2%;
+    }
+  }
+
+  /* Linha da jornada: um brilho percorre as conexões. */
+  .approach .journey li:not(:last-child)::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #ffffffd9 50%,
+        transparent 100%
+      )
+      no-repeat,
+      var(--approach-light);
+    background-size:
+      40% 100%,
+      100% 100%;
+    animation: line-flow 3.2s linear infinite;
+  }
+  .approach .journey li:nth-child(2)::after {
+    animation-delay: 0.8s;
+  }
+  .approach .journey li:nth-child(3)::after {
+    animation-delay: 1.6s;
+  }
+  .approach .journey li:nth-child(4)::after {
+    animation-delay: 2.4s;
+  }
+  @keyframes line-flow {
+    from {
+      background-position:
+        -60% 0,
+        0 0;
+    }
+    to {
+      background-position:
+        160% 0,
+        0 0;
+    }
+  }
+
+  /* Números da jornada e das etapas pulsam um de cada vez. */
+  .approach .journey-number,
+  .process .process-steps li > span {
+    animation: node-glow 5s ease-in-out infinite;
+  }
+  .approach .journey li:nth-child(2) .journey-number,
+  .process .process-steps li:nth-child(2) > span {
+    animation-delay: 1s;
+  }
+  .approach .journey li:nth-child(3) .journey-number,
+  .process .process-steps li:nth-child(3) > span {
+    animation-delay: 2s;
+  }
+  .approach .journey li:nth-child(4) .journey-number,
+  .process .process-steps li:nth-child(4) > span {
+    animation-delay: 3s;
+  }
+  .approach .journey li:nth-child(5) .journey-number {
+    animation-delay: 4s;
+  }
+  @keyframes node-glow {
+    0%,
+    70%,
+    100% {
+      box-shadow: 0 0 0 0 #7f92d800;
+    }
+    80% {
+      box-shadow: 0 0 0 10px #7f92d833;
+    }
+  }
+
+  /* Aspas e balões flutuam. */
+  .quote-mark,
+  .faq-conversation {
+    animation: soft-float 7s ease-in-out infinite alternate;
+  }
+  @keyframes soft-float {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+    to {
+      transform: translateY(-10px) rotate(-1.5deg);
+    }
+  }
+
+  /* Ênfase em itálico com brilho suave que passa. */
+  .section h2 em,
+  .recommendations h2 em {
+    background: linear-gradient(
+      100deg,
+      currentColor 40%,
+      #8ea0e6 50%,
+      currentColor 60%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shine 7s ease-in-out infinite;
+  }
+  @keyframes text-shine {
+    0%,
+    55% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: 0% 0;
+    }
+  }
+}
+
+/* Parallax: deslocamento controlado pelo JS via --py. */
+[data-parallax] {
+  translate: 0 calc(var(--py, 0) * 1px);
 }

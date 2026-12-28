@@ -318,3 +318,46 @@ addEventListener(
   { passive: true },
 );
 onScroll();
+
+// Parallax leve: alguns elementos se deslocam em velocidades diferentes ao rolar.
+if (!prefersReducedMotion) {
+  const parallaxTargets: Array<[string, number]> = [
+    [".international .application-visual", -0.06],
+    [".international .international-panel", 0.05],
+    [".quote-mark", 0.1],
+    [".faq-conversation", 0.08],
+    [".integrity .integrity-figure", -0.04],
+    [".hero-art", 0.05],
+  ];
+  const items: Array<{ el: HTMLElement; speed: number }> = [];
+  parallaxTargets.forEach(([selector, speed]) =>
+    document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+      el.dataset.parallax = "";
+      items.push({ el, speed });
+    }),
+  );
+  let queued = false;
+  const update = () => {
+    queued = false;
+    if (innerWidth < 680) {
+      items.forEach(({ el }) => el.style.setProperty("--py", "0"));
+      return;
+    }
+    const mid = innerHeight / 2;
+    items.forEach(({ el, speed }) => {
+      const box = el.getBoundingClientRect();
+      if (box.bottom < -200 || box.top > innerHeight + 200) return;
+      const offset = (box.top + box.height / 2 - mid) * speed;
+      el.style.setProperty("--py", offset.toFixed(1));
+    });
+  };
+  const request = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", request);
+  update();
+}
