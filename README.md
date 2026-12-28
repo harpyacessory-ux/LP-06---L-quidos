@@ -47,7 +47,7 @@ Originais em `src-assets/`. Os derivados em `public/` são só redimensionados e
 - `parker.png`: uso autorizado, segundo o usuário.
 - PEPLYN PLUS: foto genérica de grupo da Parker, com a legenda "Imagem ilustrativa".
 - BEVPOR PH: imagem da família BEVPOR.
-- `aplicacao-agua-bebidas`: foto de banco provisória. A licença ainda precisa ser confirmada.
+- `aplicacao-agua-bebidas-v2`: versão enviada pelo usuário em 28/12, recortada sem o fundo do site que vinha nas bordas (513×405, sem ampliação). Continua sendo foto de banco provisória, e a licença ainda precisa ser confirmada.
 - A paleta vem do azul do logo (`#5466b0`), com `--brand: #3f51a3` para manter o contraste AA. Os tons do template foram remapeados com `tools/recolor.mjs`.
 
 ## Pendências (marcadas com `<!-- TODO -->` no HTML)

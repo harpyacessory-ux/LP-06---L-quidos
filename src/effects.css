@@ -285,12 +285,12 @@ main#conteudo > section.solutions {
   }
   @keyframes ken-burns {
     from {
-      scale: 1.02;
+      scale: 1;
       translate: 0 0;
     }
     to {
-      scale: 1.12;
-      translate: -2% -2%;
+      scale: 1.05;
+      translate: -1% -1%;
     }
   }
 

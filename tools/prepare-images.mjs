@@ -18,8 +18,11 @@ for (const p of ["peplyn-plus", "prepor-gp", "bevpor-ph", "porecheck-iv"]) {
   const img = await src(`${p}.png`);
   for (const w of [480, 800]) await webp(img, p, w);
 }
-const app = await src("aplicacao-agua-bebidas.png");
-for (const w of [640, 800]) await webp(app, "aplicacao-agua-bebidas", w);
+// Foto de aplicação v2 (enviada pelo usuário): recorte de 12 px nas bordas para tirar o fundo do site.
+const app = await src("aplicacao-agua-bebidas-v2.png");
+const appCanvas = createCanvas(513, 405);
+appCanvas.getContext("2d").drawImage(app, 12, 12, 513, 405, 0, 0, 513, 405);
+await fs.writeFile("public/images/aplicacao-agua-bebidas-v2-513.webp", await appCanvas.encode("webp", 90));
 await fs.copyFile("src-assets/logo-profiltro.png", "public/brand/logo-profiltro.png");
 await fs.copyFile("src-assets/parker.png", "public/brand/parker.png");
 
