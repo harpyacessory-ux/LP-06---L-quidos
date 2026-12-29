@@ -45,9 +45,7 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 
 Originais em `src-assets/`. Os derivados em `public/` são só redimensionados e comprimidos (`node tools/prepare-images.mjs <node_modules com @napi-rs/canvas>`).
 
-- **Foto do topo**, em duas camadas geradas por `node tools/hero-images.mjs <node_modules com @napi-rs/canvas>`:
-  - `hero-ambiente`: **ilustrativa.** É o ambiente da LP 01 (`src/assets/heroBg.jpg` daquele repositório), com o azul das tubulações puxado para o índigo da marca. Não mostra uma instalação da PROFILTRO.
-  - `hero-produtos`: **montagem** com as fotos do pacote do cliente (PREPOR GP e PORECHECK IV recortados do fundo, BEVPOR PH e PEPLYN PLUS já vinham sem fundo), com sombra e reflexo. Os produtos ficam numa camada separada para a curva nunca cortá-los.
+- **Vídeo do topo** (`public/video/propor-parker.mp4`, capa em `public/images/propor-parker-capa.webp`): animação da Parker sobre os filtros PROPOR, enviada pelo usuário em 29/12/2026 para o lugar da foto. Em inglês, 2min38, reduzida para 1280×720 e sem som. Toca em repetição quando aparece na tela (`src/video.ts`). A montagem anterior continua em `tools/hero-images.mjs` e `src-assets`, fora da página.
   - Troque pelas fotos reais quando o cliente enviar. Para nitidez em telas de alta densidade, os produtos precisariam de originais com o dobro da resolução atual (cerca de 1000 px de altura).
 - `logo-profiltro.png`: o original, sem alteração. O arquivo é de baixa resolução, então peça o vetor ao cliente.
 - `parker.png`: uso autorizado, segundo o usuário.
@@ -64,7 +62,7 @@ Originais em `src-assets/`. Os derivados em `public/` são só redimensionados e
 4. Comprimentos, códigos de conexão e a linha mais vendida.
 5. Licença da foto de água e bebidas, e fotos reais de aplicação.
 6. Domínio e URL final (/processo-liquidos), CEP, documento de autorização da logo Parker.
-7. Foto real para o topo (hoje é montagem sobre ambiente ilustrativo) e shortcodes de chat e de formulário.
+7. Confirmar se o PROPOR, que aparece no vídeo do topo e não está nas linhas da página, é vendido pela PROFILTRO; e shortcodes de chat e de formulário.
 
 ## Mensuração
 

@@ -13,6 +13,7 @@ import "./faq.css";
 import "./cotacao.css";
 import "./profiltro.css";
 import "./effects.css";
+import "./video";
 
 type AnalyticsEvent = Record<string, string | number | boolean>;
 declare global {
